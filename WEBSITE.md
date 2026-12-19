@@ -33,17 +33,8 @@ The logo uses `techedclub.com`. To use that domain:
 
 No `CNAME` file is included here on purpose, so publishing will not affect the live domain until the steps above are done deliberately.
 
-## Connect the Register Interest form
+## Register Interest form submissions
 
-GitHub Pages cannot receive form submissions, so the form posts to an external endpoint. In `script.js`, replace:
+GitHub Pages cannot receive form submissions, so the form posts to a Google Apps Script web app ("TechEdClub Register Interest Form") bound to the "TechEdClub Register Interest Submissions" Google Sheet. Each valid submission is appended as a row in the Submissions tab with a timestamp, email address, first name, where they heard about TechEdClub, the first part of their postcode, and their consent.
 
-```js
-const FORM_ENDPOINT = "YOUR_FORM_ENDPOINT";
-```
-
-with one of:
-
-- a form-service endpoint (Formspree, Basin, Getform) to receive submissions by email, or
-- a Google Apps Script web-app URL that appends submissions to a Google Sheet.
-
-Until an endpoint is set, the form runs in demo mode: it validates entries (including the first part of a UK postcode) and shows a thank-you message that clearly says nothing was sent.
+The endpoint URL is set as `FORM_ENDPOINT` in `script.js`. If the Apps Script is ever redeployed as a new deployment, update that URL to the new `/exec` address.

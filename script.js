@@ -1,12 +1,10 @@
 // TechEdClub website
 //
 // FORM SETUP:
-// Replace YOUR_FORM_ENDPOINT with the endpoint from a form service
-// (for example Formspree, Basin or Getform), or with a Google Apps Script
-// web-app URL that saves submissions to a spreadsheet.
-// Until then the form runs in demo mode: it validates entries and shows a
-// thank-you message, but sends nothing anywhere.
-const FORM_ENDPOINT = "YOUR_FORM_ENDPOINT";
+// Submissions are posted to a Google Apps Script web app bound to the
+// "TechEdClub Register Interest Submissions" Google Sheet, which appends
+// each submission as a new row. See WEBSITE.md for details.
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwxG_djipmc66tBLQuynMD3D5qTUr8g5P7oWf9jmiQ0UlFxYtKSWRdtAZi6Jsru9Pl0jQ/exec";
 
 // Mobile navigation
 const navToggle = document.querySelector(".nav-toggle");
@@ -75,12 +73,16 @@ if (form) {
       button.disabled = true;
       button.textContent = "Sending…";
       try {
+        // text/plain avoids a CORS preflight, which Google Apps Script
+        // web apps cannot answer; the script parses the JSON body itself.
         const res = await fetch(FORM_ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(data),
         });
         if (!res.ok) throw new Error("Submission failed");
+        const result = await res.json().catch(() => null);
+        if (result && result.ok === false) throw new Error("Submission rejected");
       } catch {
         button.disabled = false;
         button.textContent = "Register my interest";
