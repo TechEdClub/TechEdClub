@@ -1,14 +1,14 @@
 # TechEdClub website
 
-A static website for TechEdClub, built from the `TechEdClub_Website_2_0` presentation and ready to publish with GitHub Pages. No build step is needed — the HTML, CSS, JavaScript and assets in this folder are the finished site.
+A static website for TechEdClub, built from the `TechEdClub_Website_2_0` presentation and ready to publish with GitHub Pages. No build step is needed, the HTML, CSS, JavaScript and assets in this folder are the finished site.
 
 ## Pages
 
-- `index.html` — home page with the workshop video from the presentation
-- `meet-mbot2.html` — Meet MBot2 (the presentation slide was a duplicate of the home slide with no copy, so this page uses starter copy that should be reviewed)
-- `register-interest.html` — Register Interest form (email, first name, where did you hear about us, first part of postcode)
-- `about.html` — About Us, using the presentation text and animation
-- `404.html` — page-not-found page (GitHub Pages serves this automatically)
+- `index.html`: home page with the workshop video from the presentation
+- `meet-mbot2.html`: Meet MBot2 (the presentation slide was a duplicate of the home slide with no copy, so this page uses starter copy that should be reviewed)
+- `register-interest.html`: Register Interest form (email, first name, where did you hear about us, first part of postcode)
+- `about.html`: About Us, using the presentation text and animation
+- `404.html`: page-not-found page (GitHub Pages serves this automatically)
 
 Media from the presentation has been optimised for the web: the workshop video was converted to H.264 MP4, the 15.9 MB GIF on the About slide was converted to a 1.5 MB MP4, and images were resized.
 

@@ -94,8 +94,8 @@ if (form) {
     form.hidden = true;
     document.getElementById("success-text").textContent =
       FORM_ENDPOINT === "YOUR_FORM_ENDPOINT"
-        ? `Thanks, ${data.first_name} — this demo checked your details but didn’t send them anywhere yet.`
-        : `Thanks, ${data.first_name} — we’ll email ${data.email} about future TechEdClub events.`;
+        ? `Thanks, ${data.first_name}, this demo checked your details but didn’t send them anywhere yet.`
+        : `Thanks, ${data.first_name}, we’ll email ${data.email} about future TechEdClub events.`;
     document.getElementById("success").classList.add("show");
   });
 }
